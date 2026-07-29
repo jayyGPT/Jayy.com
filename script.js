@@ -50,5 +50,15 @@ function initThemeToggle() {
 }
 
 function updateToggleLabel(btn, theme) {
-  btn.textContent = theme === 'dark' ? 'Light Mode' : 'Dark Mode';
+  btn.textContent = theme === 'dark' ? 'Insert Coin (Light)' : 'Dark Mode';
+}
+
+/* ---------- Random Demo ---------- */
+function goRandom() {
+  const demos = [
+    'https://chord-creator.vercel.app',
+    'https://beat-map-seven.vercel.app'
+  ];
+  const url = demos[Math.floor(Math.random() * demos.length)];
+  window.open(url, '_blank');
 }
