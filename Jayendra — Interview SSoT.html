@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jayendra — Interview SSoT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+  <style>
+    body       { font-family: 'Inter', system-ui, sans-serif; font-size: 14px; max-width: 860px; margin: 0 auto; padding: 36px 20px 80px; background:#fff; color:#000; line-height: 1.65; }
+    body.dark  { background:#000; color:#fff; }
+    a          { color: inherit; }
+    h1         { font-size: 16px; margin-bottom: 2px; }
+    h2         { font-size: 14px; margin: 32px 0 8px; border-bottom: 1px solid; padding-bottom: 3px; }
+
+    #index-table { border-collapse: collapse; width: 100%; margin-bottom: 8px; }
+    #index-table td { padding: 3px 8px 3px 0; vertical-align: top; font-size: 13px; }
+    #index-table td:first-child { white-space: nowrap; font-family: 'JetBrains Mono', monospace; width: 40px; }
+    #index-table td:last-child  { white-space: nowrap; color: grey; }
+
+    .toggle-btn {
+      width: 100%; text-align: left; background: none; border: 1px solid;
+      padding: 6px 8px; font-size: 13px; font-family: 'Inter', system-ui, sans-serif; cursor: pointer;
+      display: flex; justify-content: space-between; color: inherit;
+    }
+    .toggle-btn:hover { background: #eee; }
+    body.dark .toggle-btn:hover { background: #111; }
+
+    .entry-body { display: none; border: 1px solid; border-top: none; padding: 12px; }
+    .entry-body.open { display: block; }
+    .entry      { margin-bottom: 6px; }
+
+    .info-table { border-collapse: collapse; width: 100%; margin-bottom: 10px; font-size: 13px; }
+    .info-table td { padding: 3px 10px 3px 0; vertical-align: top; border-bottom: 1px dotted grey; }
+    .info-table td:first-child { font-weight: bold; white-space: nowrap; width: 130px; }
+
+    .cv-table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; font-size: 13px; }
+    .cv-table td { padding: 3px 8px 3px 0; vertical-align: top; }
+    .cv-table td:first-child { color: grey; width: 16px; }
+
+    .story-table { border-collapse: collapse; width: 100%; font-size: 13px; }
+    .story-table td { padding: 6px 10px; vertical-align: top; border: 1px solid grey; }
+    .story-table td:first-child { font-weight: bold; white-space: nowrap; width: 120px; }
+
+    .sec-label { font-size: 11px; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.05em; margin: 10px 0 4px; text-transform: uppercase; }
+
+    /* Knargon section */
+    .knargon-btn {
+      width: 100%; text-align: left; background: none; border: 1px dashed grey;
+      padding: 5px 8px; font-size: 12px; font-family: 'Inter', system-ui, sans-serif;
+      cursor: pointer; color: grey; margin-top: 12px;
+      display: flex; justify-content: space-between;
+    }
+    .knargon-btn:hover { background: #f5f5f5; }
+    body.dark .knargon-btn:hover { background: #111; }
+
+    .knargon-body { display: none; border: 1px dashed grey; border-top: none; padding: 10px 12px; }
+    .knargon-body.open { display: block; }
+
+    .knargon-table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+    .knargon-table td { padding: 6px 8px; vertical-align: top; border-bottom: 1px dotted #ccc; }
+    body.dark .knargon-table td { border-bottom-color: #333; }
+    .knargon-table td:first-child { font-weight: bold; white-space: nowrap; width: 180px; color: #333; }
+    body.dark .knargon-table td:first-child { color: #aaa; }
+    .knargon-table td:last-child { font-size: 12px; }
+    .knargon-table tr:last-child td { border-bottom: none; }
+
+    .kn-links { margin-top: 3px; font-size: 11.5px; }
+    .kn-links a { margin-right: 10px; color: #0000EE; }
+    body.dark .kn-links a { color: #88aaff; }
+
+    #topbar { display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid; padding-bottom:6px; margin-bottom:24px; }
+
+    /* Toggle switch */
+    #theme-toggle { display:flex; align-items:center; gap:7px; cursor:pointer; font-size:12px; font-family:'Inter',system-ui,sans-serif; user-select:none; }
+    #theme-toggle input { position:absolute; opacity:0; width:0; height:0; }
+    .t-track { display:inline-block; width:32px; height:16px; border:1.5px solid; position:relative; flex-shrink:0; }
+    .t-knob  { display:block; width:10px; height:10px; background:currentColor; position:absolute; top:2px; left:2px; }
+    #theme-checkbox:checked + .t-track .t-knob { left:18px; }
+    #theme-label-text { font-size:12px; }
+  </style>
+</head>
+<body>
+
+<div id="topbar">
+  <div>
+    <h1>Jayendra Vijay Birhade — Interview SSoT</h1>
+    <span style="font-size:12px;color:grey">Personal reference only · IIT Delhi, B.Tech CSE</span>
+  </div>
+  <label id="theme-toggle" title="Toggle dark / light mode">
+    <input type="checkbox" id="theme-checkbox" onchange="toggleTheme()" />
+    <span class="t-track"><span class="t-knob"></span></span>
+    <span id="theme-label-text">Dark</span>
+  </label>
+</div>
+
+<h2>Contents</h2>
+<table id="index-table">
+  <tr><td>R1</td><td><a href="#r1">Hybrid Sensor Fused KalmanNet — IEEE GLOBECOM 2026</a></td><td>Research · 2026</td></tr>
+  <tr><td>I1</td><td><a href="#i1">SURA — Navigation using ML in GPS Denied Areas, IIT Delhi</a></td><td>Internship · Jun 2026 – Ongoing</td></tr>
+  <tr><td>I2</td><td><a href="#i2">Gatician Private Limited — AI Engineer</a></td><td>Internship · May–Jul 2026</td></tr>
+  <tr><td>I3</td><td><a href="#i3">Sprix Manabie Education — Software Intern</a></td><td>Internship · Dec 2025–Jan 2026</td></tr>
+  <tr><td>P1</td><td><a href="#p1">ChordCreator Live — GPT-Based Music Generation</a></td><td>Project · Jan 2026</td></tr>
+  <tr><td>P2</td><td><a href="#p2">BeatMap: Drums to Nums — Audio Classifier</a></td><td>Project · Jun 2026</td></tr>
+  <tr><td>P3</td><td><a href="#p3">Ensemble-Based O3 Predictor — ASD390</a></td><td>Project · Apr 2026</td></tr>
+  <tr><td>P4</td><td><a href="#p4">Custom CNN and Backpropagation Engine</a></td><td>Project · Dec 2026</td></tr>
+  <tr><td>P5</td><td><a href="#p5">OCaml Compiler and LISP (LITHP) — COL226</a></td><td>Project · May 2026</td></tr>
+  <tr><td>P6</td><td><a href="#p6">Task Management Board Full Stack App — COP290</a></td><td>Project · Oct 2025</td></tr>
+  <tr><td>P7</td><td><a href="#p7">Facebook Social Network Simulator</a></td><td>Project · Sep 2025</td></tr>
+  <tr><td>P8</td><td><a href="#p8">Out-of-Order RISC-V Processor Simulator — COL216</a></td><td>Project · Apr 2026</td></tr>
+</table>
+
+<!-- ═══════════════════════════ PUBLICATIONS ═══════════════════════════ -->
+<h2>Publications</h2>
+
+<div class="entry" id="r1">
+  <button class="toggle-btn" onclick="toggle(this)"><span><b>R1</b> &nbsp; Hybrid Sensor Fused KalmanNet for Real-Time Indoor Localisation &nbsp;—&nbsp; IEEE GLOBECOM 2026 &nbsp;(2026)</span><span>▼</span></button>
+  <div class="entry-body">
+    <table class="info-table">
+      <tr><td>Venue</td><td>IEEE GLOBECOM 2026</td></tr>
+      <tr><td>Domain</td><td>Sensor Fusion · Bayesian ML · Indoor Localisation</td></tr>
+      <tr><td>Key metric</td><td>39% MAE improvement over SOTA · 3 sensor modalities (Wi-Fi, Magnetic, IMU)</td></tr>
+      <tr><td>Appears in</td><td>AIML CV, SWE CV (SWE title: "Indoor Localisation using KalmanNet with Hybrid Sensor Fusion")</td></tr>
+    </table>
+
+    <div class="sec-label">CV Details</div>
+    <table class="cv-table">
+      <tr><td>–</td><td>Constructed a Bayesian model using heatmaps compatible with <b>Wi-Fi, magnetic, and IMU</b> sensor data (both discretely and complementarily), improving Mean Absolute Error by <b>39%</b> compared to SOTA models across multiple datasets</td></tr>
+    </table>
+
+    <div class="sec-label">Story</div>
+    <table class="story-table">
+      <tr><td>1. Problem</td><td>GPS-based positioning fails entirely indoors due to signal blockage — a critical gap for hospitals, warehouses, underground transit, and emergency response. Existing approaches relied on a single sensor modality or classical Kalman filters that couldn't adapt to complex, non-linear environments. Research question: can a learning-based Kalman filter (KalmanNet) fuse multiple heterogeneous sensor streams and still run in real time?</td></tr>
+      <tr><td>2. Approach</td><td>Built a Bayesian heatmap model ingesting Wi-Fi RSSI, magnetic field fingerprints, and IMU data — both independently and in a complementary fused manner. Core architecture wraps a KalmanNet (data-driven replacement for the Kalman gain computation) around this multi-sensor representation, allowing the model to learn noise covariance structure from data rather than requiring hand-tuned parameters per environment.</td></tr>
+      <tr><td>3. Challenges</td><td><i>Fill in: sensor synchronisation across modalities with different sampling rates; generalising across multiple building datasets without overfitting to a single layout.</i></td></tr>
+      <tr><td>4. Results</td><td><b>39% reduction in Mean Absolute Error</b> compared to SOTA, validated across multiple datasets. Model handles sensor dropout gracefully — if one modality is unavailable, the others compensate. Accepted to <b>IEEE GLOBECOM 2026</b>.</td></tr>
+    </table>
+
+    <button class="knargon-btn" onclick="toggleKnargon(this)"><span>▸ Knargon — Tools &amp; Concepts Used</span><span>▼</span></button>
+    <div class="knargon-body">
+      <table class="knargon-table">
+        <tr>
+          <td>Kalman Filter</td>
+          <td>A recursive algorithm that estimates the state of a dynamic system (e.g., position) from noisy measurements. At each step it predicts the next state, then corrects it using new sensor data, weighted by how much it trusts the prediction vs. the measurement. Widely used in navigation, robotics, and signal processing.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/kalman-filter-explained/" target="_blank">GFG</a> <a href="https://en.wikipedia.org/wiki/Kalman_filter" target="_blank">Wikipedia</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>KalmanNet</td>
+          <td>A neural network that replaces the hand-computed Kalman gain (the blending weight between prediction and measurement) with a learned RNN. This allows the filter to work in non-linear, non-Gaussian environments where classic Kalman assumptions break down, while keeping the filter's interpretable structure.
+            <div class="kn-links"><a href="https://arxiv.org/abs/2107.10043" target="_blank">Paper (arXiv)</a> <a href="https://github.com/KalmanNet/KalmanNet_TSP" target="_blank">GitHub</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Sensor Fusion</td>
+          <td>Combining data from multiple sensors (e.g., Wi-Fi, magnetometer, IMU) to produce an estimate more accurate than any single sensor alone. Each sensor has different noise characteristics; fusion exploits their complementary strengths and compensates for individual weaknesses.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/sensor-fusion/" target="_blank">GFG</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Bayesian Inference</td>
+          <td>A statistical approach that updates probability estimates as new evidence arrives, using Bayes' theorem: P(hypothesis|data) ∝ P(data|hypothesis) × P(hypothesis). In localisation, it models position as a probability distribution that narrows as more sensor readings arrive.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/bayesian-inference/" target="_blank">GFG</a> <a href="https://en.wikipedia.org/wiki/Bayesian_inference" target="_blank">Wikipedia</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>IMU (Inertial Measurement Unit)</td>
+          <td>A device containing an accelerometer (measures linear acceleration) and a gyroscope (measures angular velocity). By integrating these readings over time you can estimate movement — but errors accumulate (drift), which is why IMU is typically fused with other sensors.
+            <div class="kn-links"><a href="https://en.wikipedia.org/wiki/Inertial_measurement_unit" target="_blank">Wikipedia</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Wi-Fi RSSI Fingerprinting</td>
+          <td>RSSI (Received Signal Strength Indicator) measures how strong a Wi-Fi signal is at a point. Fingerprinting maps RSSI values from multiple access points to physical locations during an offline training phase. At runtime, the observed RSSI pattern is matched to the map to estimate position.
+            <div class="kn-links"><a href="https://en.wikipedia.org/wiki/Wi-Fi_positioning_system" target="_blank">Wikipedia</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Mean Absolute Error (MAE)</td>
+          <td>Average of the absolute differences between predicted and actual values: MAE = (1/n)Σ|yᵢ − ŷᵢ|. Unlike MSE it doesn't square errors, so large outliers aren't disproportionately penalised. Common evaluation metric for regression and localisation tasks.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/mean-absolute-error/" target="_blank">GFG</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Heatmap-based Position Model</td>
+          <td>A probabilistic map that assigns a likelihood (or probability density) to every possible position in the environment. Higher values where the sensor reading is consistent with that location. The heatmap is updated and propagated as the agent moves, representing uncertainty over position.
+            <div class="kn-links"><a href="https://en.wikipedia.org/wiki/Particle_filter" target="_blank">Particle Filter (related concept)</a></div>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ INTERNSHIPS ═══════════════════════════ -->
+<h2>Internships</h2>
+
+<div class="entry" id="i1">
+  <button class="toggle-btn" onclick="toggle(this)"><span><b>I1</b> &nbsp; SURA — Navigation using ML in GPS Denied Areas, IIT Delhi &nbsp;(Jun 2026 – Ongoing)</span><span>▼</span></button>
+  <div class="entry-body">
+    <table class="info-table">
+      <tr><td>Organisation</td><td>IIT Delhi Research Department</td></tr>
+      <tr><td>Award</td><td>Summer Undergraduate Research Award (SURA) + cash prize</td></tr>
+      <tr><td>Domain</td><td>AIML · Research · Navigation</td></tr>
+      <tr><td>Key metrics</td><td>3.5× model performance improvement · 100,000+ rows recovered · 8,500+ corrupted CSVs preprocessed · 34% null rate restored</td></tr>
+      <tr><td>Appears in</td><td>AIML CV, SWE CV</td></tr>
+    </table>
+
+    <div class="sec-label">CV Details</div>
+    <table class="cv-table">
+      <tr><td>–</td><td>Improved Model Performance by <b>3.5 times</b> using Data Augmentation and Feature Engineering on preprocessed data</td></tr>
+      <tr><td>–</td><td>Restored a <b>34% null rate</b> recovering <b>100,000+</b> unusable rows by preprocessing <b>8500+ corrupted CSV</b> data files</td></tr>
+      <tr><td>–</td><td>Constructed and benchmarked multiple ML pipelines including <b>CNN, X-LSTM &amp; GNN</b> models fused with <b>Kalman Filter</b></td></tr>
+    </table>
+
+    <div class="sec-label">Story</div>
+    <table class="story-table">
+      <tr><td>1. Problem</td><td>GPS unavailable in tunnels, dense urban canyons, GPS-jammed military zones, disaster areas. Project: ML-based navigation using only onboard sensor data (IMU, Wi-Fi, magnetic). Immediate problem at start: raw dataset largely unusable — <b>34% null values</b> across 8,500+ CSV files from real indoor traversals.</td></tr>
+      <tr><td>2. Approach</td><td><b>Phase 1 — Data engineering:</b> preprocessing pipelines to detect corruption patterns, impute missing values, recover 100,000+ rows. Feature engineering: velocity, heading change, step detection from raw IMU. Data augmentation to expand training distribution. Tools: LSTMs, CNNs, X-LSTMs, NumPy, Pandas, xlrd, KalmanNet, GNNs.<br><br><b>Phase 2 — Modelling:</b> benchmarked CNNs (local pattern capture), X-LSTMs (long-range temporal), GNNs (spatial graph-based sensor relationships), each fused with a Kalman Filter for state estimation.</td></tr>
+      <tr><td>3. Challenges</td><td>Data corruption was non-uniform — different files had different null patterns, sensor dropouts, timestamp misalignments, requiring per-pattern analysis before a unified preprocessing script was possible. Fusing deep learning outputs with Kalman filter state estimates non-trivially (maintaining differentiability, choosing what to pass as the Kalman observation) was a significant design challenge.</td></tr>
+      <tr><td>4. Results</td><td>Preprocessing and feature engineering alone produced a <b>3.5× improvement</b> in downstream model performance — demonstrating data quality was the primary bottleneck, not model architecture. Benchmarked pipelines feed directly into the IEEE GLOBECOM 2026 publication (R1). Work is ongoing.</td></tr>
+    </table>
+
+    <button class="knargon-btn" onclick="toggleKnargon(this)"><span>▸ Knargon — Tools &amp; Concepts Used</span><span>▼</span></button>
+    <div class="knargon-body">
+      <table class="knargon-table">
+        <tr>
+          <td>CNN (Convolutional Neural Network)</td>
+          <td>A neural network that applies learned filters (kernels) that slide across input data to detect local patterns (edges, shapes, frequency bands in signals). Stacking multiple conv layers extracts increasingly abstract features. Effective for spatial or sequential data where local correlations matter.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/introduction-convolution-neural-network/" target="_blank">GFG</a> <a href="https://cs231n.github.io/convolutional-networks/" target="_blank">CS231n</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>LSTM (Long Short-Term Memory)</td>
+          <td>A type of RNN with gating mechanisms (input gate, forget gate, output gate) that control what information is stored, discarded, or output. Solves the vanishing gradient problem of plain RNNs, making it effective for sequences where long-range dependencies matter (e.g., sensor time-series).
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/long-short-term-memory-lstm-rnn-in-pytorch/" target="_blank">GFG</a> <a href="https://colah.github.io/posts/2015-08-Understanding-LSTMs/" target="_blank">Colah's Blog (classic)</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>X-LSTM (Extended LSTM)</td>
+          <td>A modern re-design of LSTM that scales to larger sizes and competes with Transformers on sequential tasks. Introduces matrix memory cells (mLSTM) for parallelisable computation and scalar memory cells (sLSTM) with stabilised exponential gating for improved capacity.
+            <div class="kn-links"><a href="https://arxiv.org/abs/2405.04517" target="_blank">Paper (arXiv)</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>GNN (Graph Neural Network)</td>
+          <td>A neural network that operates on graph-structured data (nodes and edges). Each node aggregates feature information from its neighbours over multiple message-passing rounds. Useful when data has relational structure — e.g., sensor nodes in a building with known proximity relationships.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/graph-neural-network-gnn-introduction/" target="_blank">GFG</a> <a href="https://distill.pub/2021/gnn-intro/" target="_blank">Distill (visual)</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>NumPy</td>
+          <td>Python's core numerical computing library. Provides multi-dimensional arrays (ndarrays) and vectorised mathematical operations that run in compiled C, making them far faster than pure Python loops. The foundation for nearly all scientific Python code.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/numpy-tutorial/" target="_blank">GFG</a> <a href="https://numpy.org/doc/stable/user/quickstart.html" target="_blank">Official Quickstart</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Pandas</td>
+          <td>Python library for tabular data manipulation built on NumPy. Provides DataFrames (2D labelled tables) with operations for reading/writing CSV, JSON, Excel; filtering, grouping, joining; handling missing values (NaN). The primary tool for data cleaning and exploration.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/pandas-tutorial/" target="_blank">GFG</a> <a href="https://pandas.pydata.org/docs/user_guide/index.html" target="_blank">Official Docs</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>xlrd</td>
+          <td>A Python library for reading data from Excel (.xls) files. Used when sensor data is stored in legacy Excel formats (not .xlsx). Extracts sheet names, cell values, and data types programmatically.
+            <div class="kn-links"><a href="https://xlrd.readthedocs.io/en/latest/" target="_blank">Official Docs</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Data Augmentation</td>
+          <td>Artificially expanding a training dataset by applying transformations (noise injection, time-warping, flipping, rotation) to existing samples. Creates diverse training examples from limited data, reducing overfitting and improving model generalisation.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/data-augmentation/" target="_blank">GFG</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Feature Engineering</td>
+          <td>The process of creating new input variables from raw data that better represent the underlying problem structure to a machine learning model. For IMU data: deriving velocity from acceleration by integration, or step count from peak detection. Good features often matter more than model choice.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/what-is-feature-engineering/" target="_blank">GFG</a></div>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="entry" id="i2">
+  <button class="toggle-btn" onclick="toggle(this)"><span><b>I2</b> &nbsp; Gatician Private Limited — AI Engineer &nbsp;(May 2026 – Jul 2026)</span><span>▼</span></button>
+  <div class="entry-body">
+    <table class="info-table">
+      <tr><td>Organisation</td><td>Gatician Private Limited</td></tr>
+      <tr><td>Role</td><td>AI Engineer</td></tr>
+      <tr><td>Domain</td><td>AI · NLP · RAG · LLM Systems</td></tr>
+      <tr><td>Key metrics</td><td>1,000+ unstructured documents indexed · 48% accuracy improvement via Multi-Query Expansion</td></tr>
+      <tr><td>Appears in</td><td>AIML CV</td></tr>
+    </table>
+
+    <div class="sec-label">CV Details</div>
+    <table class="cv-table">
+      <tr><td>–</td><td>Engineered a <b>RAG pipeline</b> using <b>LangChain &amp; ChromaDB</b> for indexing more than <b>1000 unstructured documents</b></td></tr>
+      <tr><td>–</td><td>Implemented <b>Multi-Query Expansion</b>, with <b>48% improvement in accuracy</b> scanning vector spaces from multiple angles</td></tr>
+      <tr><td>–</td><td>Integrated <b>Google Gemini API</b> with and <b>Hugging Face Word2Vec embeddings</b> similarity scores across documents</td></tr>
+    </table>
+
+    <div class="sec-label">Story</div>
+    <table class="story-table">
+      <tr><td>1. Problem</td><td>Gatician needed 1,000+ unstructured internal documents (reports, PDFs, notes) queryable via natural language. Naive vector search had poor recall — a single query phrased one way missed relevant documents due to lexical mismatch or embedding variance. Task: engineer a RAG-based document finder with meaningfully improved retrieval accuracy, and add something innovative beyond a baseline LangChain + ChromaDB setup.</td></tr>
+      <tr><td>2. Approach</td><td>Built the full pipeline: document ingestion, chunking, embedding with Hugging Face Word2Vec, indexing into ChromaDB, generation via Google Gemini API. Key innovation: <b>Multi-Query Expansion</b> — the system reformulates the user's question into multiple semantically diverse sub-queries, searches the vector space from each angle independently, then merges and re-ranks result sets. Improves recall when the user's phrasing doesn't closely match the document's phrasing.</td></tr>
+      <tr><td>3. Challenges</td><td>Unstructured documents arrived in varied formats — custom chunking pre-processing needed per document type to avoid breaking mid-sentence or mid-table. Balancing retrieval latency (multiple sub-query searches) against accuracy improvement was an explicit trade-off. Validating accuracy without a ground-truth QA set required designing a curated internal test set from scratch.</td></tr>
+      <tr><td>4. Results</td><td><b>48% improvement in retrieval accuracy</b> vs. single-query baseline on a curated internal test set. 1,000+ documents indexed and queryable with sub-second latency in production.</td></tr>
+    </table>
+
+    <button class="knargon-btn" onclick="toggleKnargon(this)"><span>▸ Knargon — Tools &amp; Concepts Used</span><span>▼</span></button>
+    <div class="knargon-body">
+      <table class="knargon-table">
+        <tr>
+          <td>RAG (Retrieval-Augmented Generation)</td>
+          <td>A pattern that combines a retrieval system (finds relevant documents from a knowledge base using vector search) with a generative LLM (produces a final answer conditioned on those retrieved documents). Allows LLMs to answer questions about private or up-to-date data without retraining.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/retrieval-augmented-generation-rag/" target="_blank">GFG</a> <a href="https://arxiv.org/abs/2005.11401" target="_blank">Original Paper</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>LangChain</td>
+          <td>A Python/JS framework for building LLM-powered applications. Provides composable abstractions for document loaders, text splitters, vector store connectors, retrievers, chains, and agents. Reduces boilerplate for common RAG and agentic patterns.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/langchain/" target="_blank">GFG</a> <a href="https://python.langchain.com/docs/introduction/" target="_blank">Official Docs</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>ChromaDB</td>
+          <td>An open-source, embedded vector database. Stores vector embeddings alongside metadata, and supports fast approximate nearest-neighbour (ANN) search. Runs in-process (no server needed for dev), making it easy to prototype RAG pipelines locally before scaling.
+            <div class="kn-links"><a href="https://www.trychroma.com/docs" target="_blank">Official Docs</a> <a href="https://www.geeksforgeeks.org/chromadb-vector-database/" target="_blank">GFG</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Vector Embeddings</td>
+          <td>Dense numerical representations (vectors) of text (or other data) where semantic similarity corresponds to geometric proximity (small cosine distance). Generated by encoder models. The same sentence phrased differently will map to nearby vectors; unrelated sentences will be far apart.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/word-embeddings-in-nlp/" target="_blank">GFG</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Word2Vec</td>
+          <td>A shallow neural network (two-layer) trained to predict a word from its context (CBOW) or predict context from a word (Skip-gram). The hidden layer weights become word embeddings. Captures semantic relationships: king − man + woman ≈ queen. Pre-dates modern transformers but still used for lightweight embeddings.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/word2vec-on-wikipedia-using-gensim/" target="_blank">GFG</a> <a href="https://arxiv.org/abs/1301.3781" target="_blank">Original Paper</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Multi-Query Expansion</td>
+          <td>A retrieval technique where the original query is automatically rephrased into multiple diverse alternative queries (using an LLM). Each variant is searched independently in the vector space, then results are merged (union or RRF — Reciprocal Rank Fusion). Improves recall because different phrasings match different document phrasings.
+            <div class="kn-links"><a href="https://python.langchain.com/docs/how_to/MultiQueryRetriever/" target="_blank">LangChain Docs</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Google Gemini API</td>
+          <td>Google's API for accessing the Gemini family of LLMs (multimodal generative models). Used here as the generation backbone in the RAG pipeline: given retrieved document chunks as context, Gemini generates a coherent natural language answer.
+            <div class="kn-links"><a href="https://ai.google.dev/gemini-api/docs" target="_blank">Official Docs</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Document Chunking</td>
+          <td>Splitting long documents into smaller overlapping segments before embedding. Necessary because embedding models have token length limits and because fine-grained retrieval requires chunks small enough to be topically specific. Chunk size and overlap are critical hyperparameters that affect retrieval quality.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/text-chunking-in-rag/" target="_blank">GFG</a></div>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="entry" id="i3">
+  <button class="toggle-btn" onclick="toggle(this)"><span><b>I3</b> &nbsp; Sprix Manabie Education Pvt. Ltd. — Software Intern &nbsp;(Dec 2025 – Jan 2026)</span><span>▼</span></button>
+  <div class="entry-body">
+    <table class="info-table">
+      <tr><td>Organisation</td><td>Sprix Manabie Education Pvt. Ltd.</td></tr>
+      <tr><td>Role</td><td>Software Intern</td></tr>
+      <tr><td>Domain</td><td>Full Stack · Cloud (AWS) · EdTech</td></tr>
+      <tr><td>Team</td><td>Senior Japanese engineering team (cross-cultural, cross-timezone)</td></tr>
+      <tr><td>Appears in</td><td>SWE CV</td></tr>
+    </table>
+
+    <div class="sec-label">CV Details</div>
+    <table class="cv-table">
+      <tr><td>–</td><td>Constructed a <b>media transfer backend and UI</b> using <b>AWS S3</b> based file storage constraint by Text-only chat interface</td></tr>
+      <tr><td>–</td><td>Collaborated with a <b>senior Japanese Team</b>, using <b>Git and Docker</b> ensuring seamless integration environment consistency</td></tr>
+      <tr><td>–</td><td>Developed an understanding of the <b>system architecture</b> to troubleshoot system anomalies under senior guidance</td></tr>
+    </table>
+
+    <div class="sec-label">Story</div>
+    <table class="story-table">
+      <tr><td>1. Problem</td><td>Manabie is an EdTech platform for Southeast Asia. The product used Amazon Chime for teacher-student communication, but Chime's SDK had a text-only chat interface — no native support for media file sharing during live sessions. Task: build a media transfer backend enabling file-sharing within these constraints, using AWS S3 for storage, with a new UI component surfacing it inside the Chime chat frame.</td></tr>
+      <tr><td>2. Approach</td><td>Designed and built the backend to handle media uploads to AWS S3, generating pre-signed URLs for secure, time-limited access by chat participants. Built the corresponding frontend component for file selection and display within the Chime chat frame. All dev environments Dockerised for consistency across the Japanese team and local setup. Stack: Amazon Chime SDK, AWS, Docker, Git, React.js, Node.js, JavaScript, TypeScript.</td></tr>
+      <tr><td>3. Challenges</td><td>Onboarding onto a large production codebase with a team communicating primarily in Japanese required heavy documentation use, async written communication, and precise targeted questions. The text-only Chime constraint was a hard architectural boundary — the solution had to work around SDK limitations. Troubleshooting anomalies in a microservices architecture I hadn't designed required fast development of code-reading and log-analysis skills.</td></tr>
+      <tr><td>4. Results</td><td>Delivered working media transfer feature within the 2-month window, integrated via reviewed PRs. Received internship completion certificate. First exposure to professional cross-cultural engineering and production system troubleshooting under real constraints.</td></tr>
+    </table>
+
+    <button class="knargon-btn" onclick="toggleKnargon(this)"><span>▸ Knargon — Tools &amp; Concepts Used</span><span>▼</span></button>
+    <div class="knargon-body">
+      <table class="knargon-table">
+        <tr>
+          <td>AWS S3 (Simple Storage Service)</td>
+          <td>Amazon's object storage service. Stores arbitrary files (called objects) in buckets. Accessed via HTTP; highly durable (11 nines), scalable, and pay-per-use. Common pattern: upload file → store in S3 → generate a pre-signed URL that grants time-limited, token-authenticated GET access to the file without exposing AWS credentials.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/amazon-s3-simple-storage-service/" target="_blank">GFG</a> <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html" target="_blank">AWS Docs</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Pre-signed URLs</td>
+          <td>A temporary URL to an S3 object that embeds AWS credentials and an expiry time in the URL itself. Anyone with the URL can access the object during the validity window — no AWS account required. Used to give end-users time-limited access to private files without exposing the bucket publicly.
+            <div class="kn-links"><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/ShareObjectPreSignedURL.html" target="_blank">AWS Docs</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Amazon Chime SDK</td>
+          <td>Amazon's SDK for building real-time communication features (audio, video, messaging) into applications. Provides APIs for chat sessions, channels, and message sending. The text-only constraint here refers to Chime Messaging not natively supporting file attachments — only text messages.
+            <div class="kn-links"><a href="https://docs.aws.amazon.com/chime-sdk/latest/dg/what-is-chime-sdk.html" target="_blank">AWS Docs</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Docker</td>
+          <td>A containerisation platform. A container packages an application with its exact OS-level dependencies (libraries, runtime, configs) into an image that runs identically anywhere Docker is installed. Eliminates "works on my machine" problems in team environments. Unlike VMs, containers share the host OS kernel, making them lightweight and fast.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/introduction-to-docker/" target="_blank">GFG</a> <a href="https://docs.docker.com/get-started/" target="_blank">Official Docs</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Git</td>
+          <td>A distributed version control system. Every developer has a full copy of the repository. Changes are tracked as commits in a DAG. Branching is cheap — branches are just pointers to commits. Core workflows: branch → commit → pull request (PR) → code review → merge. Industry standard for collaborative software development.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/git-tutorial/" target="_blank">GFG</a> <a href="https://git-scm.com/book/en/v2" target="_blank">Pro Git (free book)</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>React.js</td>
+          <td>A JavaScript library for building UIs as a tree of components. Each component manages its own state and renders HTML via JSX. React's virtual DOM diffs the previous and next render and makes minimal real DOM updates. Declarative — you describe what the UI should look like for a given state, not how to mutate the DOM.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/reactjs/" target="_blank">GFG</a> <a href="https://react.dev/learn" target="_blank">Official Docs</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Node.js</td>
+          <td>A JavaScript runtime built on V8 (Chrome's JS engine). Allows running JavaScript on the server. Uses an event loop and non-blocking I/O — instead of one thread per request, a single thread handles many concurrent requests by not blocking on I/O operations (file reads, network calls). Used for building fast, scalable backend APIs.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/nodejs/" target="_blank">GFG</a> <a href="https://nodejs.org/en/learn/getting-started/introduction-to-nodejs" target="_blank">Official Docs</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>TypeScript</td>
+          <td>A statically-typed superset of JavaScript. You annotate variables and function signatures with types; the TypeScript compiler checks these at compile time and strips them for output JavaScript. Catches type errors before runtime, improves IDE autocomplete, and makes large codebases more maintainable.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/typescript-tutorial/" target="_blank">GFG</a> <a href="https://www.typescriptlang.org/docs/" target="_blank">Official Docs</a></div>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ PROJECTS ═══════════════════════════ -->
+<h2>Projects</h2>
+
+<div class="entry" id="p1">
+  <button class="toggle-btn" onclick="toggle(this)"><span><b>P1</b> &nbsp; ChordCreator Live — Musical Notes Generation using GPT-Based Architecture &nbsp;(Jan 2026)</span><span>▼</span></button>
+  <div class="entry-body">
+    <table class="info-table">
+      <tr><td>Domain</td><td>Deep Learning · Music AI</td></tr>
+      <tr><td>Model</td><td>124M parameter GPT-2, trained from blank initialisation</td></tr>
+      <tr><td>Compute</td><td>2× NVIDIA L40S GPUs</td></tr>
+      <tr><td>Dataset</td><td>MAESTRO (100+ GB of piano MIDI performance data)</td></tr>
+      <tr><td>Key metrics</td><td>124M params from scratch · 30% footprint reduction · 40M params eliminated · 256 CPU threads · 25,000+ sequences</td></tr>
+      <tr><td>Appears in</td><td>AIML CV, SWE CV</td></tr>
+    </table>
+
+    <div class="sec-label">CV Details</div>
+    <table class="cv-table">
+      <tr><td>–</td><td>Trained a blank <b>124M parameter GPT-2</b> transformer model using <b>PyTorch + HF Accelerate</b> across <b>2× NVIDIA L40S GPUs</b></td></tr>
+      <tr><td>–</td><td>Built a parallelized data pipeline on <b>256 CPU threads</b> to tokenize <b>MAESTRO Dataset (100+ GB)</b> into <b>25,000+ sequences</b></td></tr>
+      <tr><td>–</td><td>Reduced model footprint by <b>30%</b> via a custom MIDI tokenizer, eliminating <b>40M parameters</b> optimizing performance</td></tr>
+      <tr><td>–</td><td>Retrained on an augmented personal sample, significantly improving <b>MIDI coherence</b> compared to prior outputs</td></tr>
+    </table>
+
+    <div class="sec-label">Story</div>
+    <table class="story-table">
+      <tr><td>1. Problem</td><td>Goal: understand LLM training fundamentally — training from blank initialisation, not fine-tuning. Music domain chosen because MIDI is sequential, structured, and has a clear quality signal (musical coherence). Question: can a GPT-2 architecture trained from scratch on piano performance data generate musically plausible MIDI sequences?</td></tr>
+      <tr><td>2. Approach</td><td><b>Data engineering:</b> built a parallelized tokenization pipeline on 256 CPU threads using the REMI tokenizer format; produced 25,000+ training sequences from 100+ GB of MIDI, eliminating CUDA positional embedding bottlenecks.<br><br><b>Tokenizer optimisation:</b> built a custom MIDI-specific tokenizer removing 40M language-model-specific parameters (vocabulary entries irrelevant to music tokens), reducing footprint 30% without loss of musical expressiveness.<br><br><b>Training:</b> PyTorch + HuggingFace Accelerate across dual L40S GPUs. After MAESTRO training, retrained on a personal music sample collection. Deployed interactive interface on HuggingFace Hub with adjustable hyperparameters (temperature, top-k) for output manipulation. Stack: REMI tokenizer, MAESTRO Dataset, PyTorch, HuggingFace Accelerate, CUDA, Tone.js, React.js.</td></tr>
+      <tr><td>3. Challenges</td><td>I/O throughput was the primary data pipeline bottleneck — 100+ GB had to be read, parsed, tokenized, and written fast enough not to bottleneck training; 256-thread parallelization was designed to address this. Training from blank initialisation required longer runs before coherent outputs emerged. Evaluating musical quality is subjective — MIDI coherence required listening-based judgement rather than a clean numerical metric.</td></tr>
+      <tr><td>4. Results</td><td>Generated musically plausible MIDI sequences. Personal sample retraining significantly improved coherence over earlier non-musical outputs. 30% footprint reduction enabled deployment on HuggingFace Spaces within free-tier GPU constraints. Public interactive portal allows generation and manipulation of piano sequences.</td></tr>
+    </table>
+
+    <button class="knargon-btn" onclick="toggleKnargon(this)"><span>▸ Knargon — Tools &amp; Concepts Used</span><span>▼</span></button>
+    <div class="knargon-body">
+      <table class="knargon-table">
+        <tr>
+          <td>Transformer / GPT-2</td>
+          <td>Transformers use self-attention to relate every position in a sequence to every other position in parallel — no recurrence. GPT-2 is a decoder-only transformer: given a sequence of tokens, it predicts the next token (autoregressive). Stacked attention layers + feed-forward layers; 124M parameter version has 12 layers, 12 attention heads, 768 hidden dim.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/gpt-2-generative-pre-trained-transformer-2/" target="_blank">GFG</a> <a href="https://jalammar.github.io/illustrated-gpt2/" target="_blank">Illustrated GPT-2</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>PyTorch</td>
+          <td>An open-source deep learning framework. Defines models as computational graphs built from tensor operations. Uses automatic differentiation (autograd) to compute gradients for backpropagation. "Dynamic graph" — the graph is rebuilt each forward pass, making debugging natural (use print statements, breakpoints like normal Python code).
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/pytorch-tutorial/" target="_blank">GFG</a> <a href="https://pytorch.org/tutorials/beginner/basics/intro.html" target="_blank">Official Tutorials</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>HuggingFace Accelerate</td>
+          <td>A library that abstracts away device management for distributed training. Write single-device PyTorch code; Accelerate handles distributing it across multiple GPUs/CPUs/TPUs with minimal code changes. Manages gradient synchronisation, mixed-precision training (fp16/bf16), and device placement automatically.
+            <div class="kn-links"><a href="https://huggingface.co/docs/accelerate/" target="_blank">Official Docs</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>CUDA</td>
+          <td>NVIDIA's parallel computing platform and API. Allows programs to run thousands of lightweight threads on GPU cores simultaneously. PyTorch uses CUDA internally to accelerate tensor operations on NVIDIA GPUs — you call .cuda() or .to('cuda') to move tensors to GPU, and PyTorch dispatches CUDA kernels automatically.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/what-is-cuda/" target="_blank">GFG</a> <a href="https://developer.nvidia.com/cuda-zone" target="_blank">NVIDIA</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>MIDI &amp; REMI Tokenizer</td>
+          <td>MIDI (Musical Instrument Digital Interface) is a protocol representing music as discrete events (note-on, note-off, tempo, velocity) with timestamps — not audio. REMI (Revamped MIDI-derived events) is a tokenization scheme that converts MIDI events into a flat token sequence compatible with language models, encoding pitch, duration, position, and tempo as discrete tokens.
+            <div class="kn-links"><a href="https://arxiv.org/abs/2002.00212" target="_blank">REMI Paper</a> <a href="https://en.wikipedia.org/wiki/MIDI" target="_blank">MIDI (Wikipedia)</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>MAESTRO Dataset</td>
+          <td>A large dataset of ~200 hours of professional classical piano performances, provided as aligned MIDI and audio. Published by Google Magenta. Used as a standard benchmark for music generation models. The 100+ GB refers to the audio component; MIDI files are much smaller.
+            <div class="kn-links"><a href="https://magenta.tensorflow.org/datasets/maestro" target="_blank">Magenta (Official)</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>HuggingFace Hub / Spaces</td>
+          <td>HuggingFace Hub is a platform for sharing ML models, datasets, and demos. Spaces are hosted ML demo environments — you push a Gradio or Streamlit app to a Space repo and it runs on HuggingFace's infrastructure (free CPU tier; paid GPU tiers). Widely used for sharing interactive ML demos publicly.
+            <div class="kn-links"><a href="https://huggingface.co/docs/hub/index" target="_blank">Official Docs</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Tone.js</td>
+          <td>A JavaScript audio framework built on the Web Audio API. Provides musical abstractions — synthesisers, samplers, transport (tempo/timing), effects — directly in the browser. Used here to play back generated MIDI sequences in the interactive web portal without needing a MIDI player plugin.
+            <div class="kn-links"><a href="https://tonejs.github.io/" target="_blank">Official Docs</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Multithreaded Data Pipelines</td>
+          <td>When preprocessing large datasets (100+ GB), a single thread becomes an I/O and CPU bottleneck. Using Python's multiprocessing module (or concurrent.futures), work is split across multiple processes/threads that read, transform, and write data in parallel. 256 threads here means 256 parallel tokenization workers, saturating all CPU cores.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/multithreading-python-set-1/" target="_blank">GFG</a></div>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="entry" id="p2">
+  <button class="toggle-btn" onclick="toggle(this)"><span><b>P2</b> &nbsp; BeatMap: Drums to Nums — Audio Timeline Analyzer and Drum Transient Classifier &nbsp;(Jun 2026)</span><span>▼</span></button>
+  <div class="entry-body">
+    <table class="info-table">
+      <tr><td>Domain</td><td>Audio ML · Signal Processing · Full Stack</td></tr>
+      <tr><td>Backend</td><td>FastAPI on HuggingFace via Docker</td></tr>
+      <tr><td>Frontend</td><td>DAW-style portal (React.js)</td></tr>
+      <tr><td>Key metrics</td><td>&lt;200ms inference latency · 40% reduction in UI rendering overhead · 0.3s debounce threshold</td></tr>
+      <tr><td>Appears in</td><td>AIML CV, SWE CV</td></tr>
+    </table>
+
+    <div class="sec-label">CV Details</div>
+    <table class="cv-table">
+      <tr><td>–</td><td>Built a custom CNN using <b>1s sliding window &amp; 0.1s stride</b> classifying drums from <b>Librosa-generated mel-spectrograms</b></td></tr>
+      <tr><td>–</td><td>Programmed a <b>FastAPI</b> backend on <b>Hugging Face</b> via <b>Docker containerization</b> reaching <b>sub-200ms inference latency</b></td></tr>
+      <tr><td>–</td><td>Deployed a <b>dynamic DAW-style portal</b> with a <b>0.3s debounce threshold</b> resulting a <b>40% reduction in UI rendering overhead</b></td></tr>
+    </table>
+
+    <div class="sec-label">Story</div>
+    <table class="story-table">
+      <tr><td>1. Problem</td><td>Drum programmers and music producers need to analyse audio tracks to identify drum hit events (kick, snare, hi-hat etc.) without manually listening through entire files. Goal: tool that takes raw audio and outputs a structured, inspectable timeline of classified drum transients — useful for beat analysis, rhythm quantisation, and music transcription.</td></tr>
+      <tr><td>2. Approach</td><td>Used Librosa to convert raw audio into mel-spectrograms. Custom CNN trained on spectrograms with a 1s sliding window and 0.1s stride classifies each window as drum hit or non-hit (and hit type). Backend: FastAPI, Dockerised, deployed on HuggingFace Spaces. Frontend: DAW-style interactive portal with waveform/timeline view; 0.3s debounce algorithm cleans JSON outputs and reduces redundant re-renders. Stack: CNN, PyTorch, Librosa, FastAPI, Docker, React.js.</td></tr>
+      <tr><td>3. Challenges</td><td>Mel-spectrogram parameters (n_mels, hop_length, window size) required significant empirical tuning. Achieving sub-200ms inference on Dockerised shared compute required optimising FastAPI endpoint and model loading. DAW-style UI had severe re-render performance issues with large audio files — debounce threshold was the practical fix.</td></tr>
+      <tr><td>4. Results</td><td>Publicly deployed tool achieving sub-200ms inference with a clean DAW-style interactive timeline UI. 40% rendering overhead reduction made the UI usable on long audio tracks. End-to-end ML system: real signal processing + production deployment + functional UI.</td></tr>
+    </table>
+
+    <button class="knargon-btn" onclick="toggleKnargon(this)"><span>▸ Knargon — Tools &amp; Concepts Used</span><span>▼</span></button>
+    <div class="knargon-body">
+      <table class="knargon-table">
+        <tr>
+          <td>Librosa</td>
+          <td>A Python library for audio analysis. Loads audio files into NumPy arrays, computes spectral features (mel-spectrograms, MFCCs, chroma), detects beats and onsets, and provides time-frequency analysis tools. The standard library for audio ML preprocessing in Python.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/python-librosa-library/" target="_blank">GFG</a> <a href="https://librosa.org/doc/latest/index.html" target="_blank">Official Docs</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Mel-Spectrogram</td>
+          <td>A 2D time-frequency representation of audio. The x-axis is time, the y-axis is frequency on the Mel scale (a perceptual scale that compresses high frequencies, matching how humans hear). Each pixel's value is the energy at that time-frequency bin. CNNs treat mel-spectrograms as images — local patterns in time and frequency become features.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/mel-spectrogram/" target="_blank">GFG</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Sliding Window</td>
+          <td>A technique for processing sequential data by moving a fixed-size window across the input with a stride (step size). Each window position produces one sample for the model. Here: 1s window, 0.1s stride = 10 overlapping windows per second of audio, each classified independently. Overlap captures transients that fall on window boundaries.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/window-sliding-technique/" target="_blank">GFG</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>FastAPI</td>
+          <td>A modern Python web framework for building APIs. Based on Python type hints — define request/response schemas as Python dataclasses and FastAPI auto-generates OpenAPI docs and validates inputs. Async by default (built on Starlette + uvicorn). Very fast for a Python framework; commonly used for ML model serving.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/fastapi-introduction/" target="_blank">GFG</a> <a href="https://fastapi.tiangolo.com/" target="_blank">Official Docs</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Debounce Algorithm</td>
+          <td>A technique to prevent a function from being called too frequently. After an event fires, execution is delayed by a timeout (e.g., 0.3s). If the same event fires again within the timeout, the timer resets. Only after the timeout expires with no new events does the function run. Used in UIs to avoid re-rendering on every keystroke or scroll event.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/debouncing-in-javascript/" target="_blank">GFG</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>DAW (Digital Audio Workstation)</td>
+          <td>Software for recording, editing, and producing audio. DAWs display audio as waveforms on a timeline, allow placing and arranging clips, and visualise MIDI notes in a piano roll. Examples: Ableton Live, Logic Pro, FL Studio. The "DAW-style portal" here refers to a UI that mimics this waveform timeline view.
+            <div class="kn-links"><a href="https://en.wikipedia.org/wiki/Digital_audio_workstation" target="_blank">Wikipedia</a></div>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="entry" id="p3">
+  <button class="toggle-btn" onclick="toggle(this)"><span><b>P3</b> &nbsp; Ensemble Based O3 Predictor — ASD390, Prof. Ravi Kumar Kunchala &nbsp;(Apr 2026)</span><span>▼</span></button>
+  <div class="entry-body">
+    <table class="info-table">
+      <tr><td>Course</td><td>ASD390 — Prof. Ravi Kumar Kunchala</td></tr>
+      <tr><td>Domain</td><td>ML · Environmental Science · Time Series Forecasting</td></tr>
+      <tr><td>Dataset</td><td>CPCB Public Dataset (Central Pollution Control Board)</td></tr>
+      <tr><td>Key metrics</td><td>92% Index of Agreement · 8-stage generalisation pipeline</td></tr>
+      <tr><td>Appears in</td><td>AIML CV</td></tr>
+    </table>
+
+    <div class="sec-label">CV Details</div>
+    <table class="cv-table">
+      <tr><td>–</td><td>Engineered a <b>Bi-LSTM with temporal attention</b> using <b>XGBoost</b> for ozone forecasting from <b>CPCB public dataset</b></td></tr>
+      <tr><td>–</td><td>Trained a <b>Random Forest meta-learner</b> reaching an <b>Index of Agreement of 92%</b> on an <b>8-stage generalization pipeline</b></td></tr>
+      <tr><td>–</td><td>Performed <b>SHAP (SHapley Additive exPlanations)</b> for feature ranking building a highly <b>chemistry-aware model</b></td></tr>
+    </table>
+
+    <div class="sec-label">Story</div>
+    <table class="story-table">
+      <tr><td>1. Problem</td><td>Surface ozone (O₃) is a major air pollutant with serious health impacts. Forecasting ozone from meteorological and chemical precursor data (NOₓ, CO, temperature, humidity) is hard: complex non-linear chemistry dependencies + strong temporal autocorrelation. ASD390 required a technically rigorous forecasting model on real CPCB data. Personal note: explicitly flagged as "Learn Properly" — X-LSTM, Temporal Attention, XGBoost, Random Forest Metalearner, and SHAP were each specifically studied and then implemented.</td></tr>
+      <tr><td>2. Approach</td><td>Stacked ensemble: <b>Bi-LSTM with temporal attention</b> captures long-range bidirectional temporal patterns; <b>XGBoost</b> captures non-linear feature interactions; both feed into a <b>Random Forest meta-learner</b> that learns to combine their predictions optimally. 8-stage generalisation pipeline tests performance across different time periods and geographic stations. SHAP applied to rank feature importances and confirm chemistry-aware behaviour.</td></tr>
+      <tr><td>3. Challenges</td><td>Ozone time-series has strong seasonal and diurnal patterns — a model that memorises these without learning the underlying chemistry won't generalise. The 8-stage pipeline was designed to test cross-condition generalisation. Stacking requires out-of-fold predictions for meta-learner training to avoid leakage. SHAP computation on large ensembles is computationally expensive.</td></tr>
+      <tr><td>4. Results</td><td><b>Index of Agreement of 92%</b> (d = 1 − MSE/PMSE; 1.0 = perfect) on the 8-stage generalisation pipeline — strong cross-condition performance, not just in-sample fit. SHAP analysis produced interpretable feature rankings confirming physically meaningful, chemistry-aware model behaviour.</td></tr>
+    </table>
+
+    <button class="knargon-btn" onclick="toggleKnargon(this)"><span>▸ Knargon — Tools &amp; Concepts Used</span><span>▼</span></button>
+    <div class="knargon-body">
+      <table class="knargon-table">
+        <tr>
+          <td>Bi-LSTM</td>
+          <td>A Bidirectional LSTM runs two LSTMs over the sequence — one forward (left to right) and one backward (right to left) — and concatenates their hidden states. This means each time step has context from both past and future. Effective when future context matters, e.g., knowing tomorrow's temperature helps predict today's ozone.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/bidirectional-lstm-in-python/" target="_blank">GFG</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Attention Mechanism</td>
+          <td>A learnable weighting over all positions in a sequence, allowing a model to focus on the most relevant time steps when making a prediction. "Temporal attention" here means attention applied along the time axis of the LSTM outputs — the model learns which past time steps are most predictive of the current ozone level.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/attention-mechanism-in-neural-network/" target="_blank">GFG</a> <a href="https://distill.pub/2016/augmented-rnns/" target="_blank">Distill (visual)</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>XGBoost</td>
+          <td>Extreme Gradient Boosting. An ensemble of decision trees trained sequentially — each new tree corrects the residual errors of the previous ensemble. Uses gradient descent in function space. Extremely effective for tabular/structured data. Key hyperparameters: learning rate, max depth, n_estimators, subsample.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/xgboost/" target="_blank">GFG</a> <a href="https://xgboost.readthedocs.io/en/stable/" target="_blank">Official Docs</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Random Forest</td>
+          <td>An ensemble of decision trees where each tree is trained on a random bootstrap sample of data and considers only a random subset of features at each split (feature bagging). Predictions are averaged (regression) or majority-voted (classification). Reduces variance vs. a single deep tree; robust and hard to overfit.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/random-forest-regression-in-python/" target="_blank">GFG</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Stacking (Meta-Learning)</td>
+          <td>An ensemble technique where base model predictions are used as input features to a second-level "meta-learner" model. The meta-learner learns the optimal way to combine base model predictions. To avoid data leakage, base models are trained using k-fold cross-validation, and out-of-fold predictions are used to train the meta-learner.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/stacking-in-machine-learning/" target="_blank">GFG</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>SHAP (SHapley Additive exPlanations)</td>
+          <td>A game-theory-based method for explaining model predictions. For each prediction, SHAP computes how much each feature contributed to moving the output away from the mean prediction (Shapley values). Features with large |SHAP values| are most important. Model-agnostic but has efficient implementations for tree-based models.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/shap-values-in-machine-learning/" target="_blank">GFG</a> <a href="https://shap.readthedocs.io/en/latest/" target="_blank">Official Docs</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Index of Agreement (d)</td>
+          <td>A metric measuring how well a model's predictions follow observed values: d = 1 − [Σ(yᵢ−ŷᵢ)²] / [Σ(|ŷᵢ−ȳ| + |yᵢ−ȳ|)²]. Ranges from 0 to 1 (1 = perfect). Unlike R², it is bounded and less sensitive to outliers. Common in environmental/geophysical model evaluation.
+            <div class="kn-links"><a href="https://en.wikipedia.org/wiki/Willmott%27s_index_of_agreement" target="_blank">Wikipedia</a></div>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="entry" id="p4">
+  <button class="toggle-btn" onclick="toggle(this)"><span><b>P4</b> &nbsp; Custom CNN and Backpropagation Engine — Under Prof. Kundu, CARE, IITD &nbsp;(Dec 2026)</span><span>▼</span></button>
+  <div class="entry-body">
+    <table class="info-table">
+      <tr><td>Supervisor</td><td>Prof. Kundu, CARE (Centre for Automotive Research and Tribology), IIT Delhi</td></tr>
+      <tr><td>Domain</td><td>Deep Learning — From Scratch (no ML frameworks)</td></tr>
+      <tr><td>Tools</td><td>NumPy only</td></tr>
+      <tr><td>Dataset</td><td>Kaggle Drum Hit Dataset</td></tr>
+      <tr><td>Key metrics</td><td>&gt;95% classification accuracy</td></tr>
+      <tr><td>Appears in</td><td>AIML CV</td></tr>
+    </table>
+
+    <div class="sec-label">CV Details</div>
+    <table class="cv-table">
+      <tr><td>–</td><td>Built a CNN, backpropagation, multi-channel convolution operations and Max Pooling using <b>mathematical equations</b></td></tr>
+      <tr><td>–</td><td>Implemented <b>Gradient Descent</b> using derivatives achieving more than <b>95% accuracy</b> on Kaggle Drum Hit Dataset</td></tr>
+    </table>
+
+    <div class="sec-label">Story</div>
+    <table class="story-table">
+      <tr><td>1. Problem</td><td>Prof. Kundu required a demonstrable deep understanding of neural network internals. Assignment: implement a CNN using only NumPy and mathematical equations — no PyTorch, no TensorFlow, no autograd. Rationale: if you can derive and implement backpropagation by hand through convolutional layers, you understand what frameworks do under the hood. The L.O.R from Prof. Kundu citing "Excellent Learning Capabilities in ML Research" is a direct outcome of this.</td></tr>
+      <tr><td>2. Approach</td><td>Implemented in NumPy only. <b>Forward pass:</b> multi-channel convolution, ReLU activations, Max Pooling, fully connected layers. <b>Backward pass:</b> chain rule gradient computation through each layer — including gradient through Max Pooling via the mask trick, and gradient of loss w.r.t. filter weights via a correlation operation. Mini-batch gradient descent. Verified correctness on Kaggle Drum Hit Dataset classification task.</td></tr>
+      <tr><td>3. Challenges</td><td>Backprop through conv layers requires a correlation operation, not a simple matrix multiply. Getting tensor dimensions correct across batch, channel, height, and width axes without autograd to verify was the core debugging challenge. Numerical stability (gradient explosion before proper weight initialisation) required careful tuning. Debugging incorrect gradients without any framework as a reference is a substantial mathematical exercise.</td></tr>
+      <tr><td>4. Results</td><td><b>Greater than 95% accuracy</b> on Kaggle Drum Hit Dataset, comparable to a standard framework-implemented CNN — validating the from-scratch implementation's correctness. Prof. Kundu issued an L.O.R citing "Excellent Learning Capabilities in Machine Learning Research."</td></tr>
+    </table>
+
+    <button class="knargon-btn" onclick="toggleKnargon(this)"><span>▸ Knargon — Tools &amp; Concepts Used</span><span>▼</span></button>
+    <div class="knargon-body">
+      <table class="knargon-table">
+        <tr>
+          <td>Backpropagation</td>
+          <td>The algorithm for computing gradients of the loss with respect to every parameter in a neural network. Works by applying the chain rule backwards from the output layer to the input layer. Each layer receives the gradient of loss w.r.t. its output, computes gradient w.r.t. its parameters (for weight update) and w.r.t. its input (to pass backwards further).
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/backpropagation-in-neural-network/" target="_blank">GFG</a> <a href="https://cs231n.github.io/optimization-2/" target="_blank">CS231n Notes</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Convolution (multi-channel)</td>
+          <td>A mathematical operation where a small filter (kernel) slides across input data computing dot products. In multi-channel convolution, each filter has a depth matching the number of input channels (e.g., 3 for RGB). The filter produces a 2D activation map; multiple filters produce multiple activation maps (= output channels). Forward: cross-correlation. Backward: full convolution for input gradient, cross-correlation for filter gradient.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/convolutional-neural-network-cnn-in-machine-learning/" target="_blank">GFG</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Max Pooling</td>
+          <td>A downsampling operation that slides a window over the feature map and takes the maximum value in each window. Reduces spatial dimensions (fewer parameters), provides translation invariance (small shifts in input don't change the output much), and retains the strongest activations. Backward pass: gradient flows only to the position that was the maximum (the "mask trick" — save which position was max during forward pass).
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/cnn-introduction-to-pooling-layer/" target="_blank">GFG</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Gradient Descent</td>
+          <td>An optimisation algorithm that iteratively updates parameters in the direction of the negative gradient of the loss: θ ← θ − α·∇L(θ), where α is the learning rate. Mini-batch GD computes gradients on a small random subset (batch) of training data per step — a compromise between the noisy but fast SGD and the accurate but slow full-batch GD.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/gradient-descent-in-linear-regression/" target="_blank">GFG</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>ReLU (Activation Function)</td>
+          <td>Rectified Linear Unit: f(x) = max(0, x). Non-linear activation applied after each layer. ReLU is computationally cheap, does not saturate for positive values (unlike sigmoid/tanh), and empirically works well for deep networks. Gradient is 1 for x &gt; 0 and 0 for x &lt; 0 (the gradient does not flow for negative activations — "dead ReLU" problem).
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/relu-activation-function-in-deep-learning/" target="_blank">GFG</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Chain Rule (Calculus)</td>
+          <td>If y = f(g(x)), then dy/dx = (dy/dg)·(dg/dx). In a neural network, the loss is a composition of many functions (layers). Backpropagation is exactly repeated application of the chain rule — local gradients at each layer multiplied together to get the global gradient w.r.t. any parameter.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/chain-rule-in-mathematics/" target="_blank">GFG</a></div>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="entry" id="p5">
+  <button class="toggle-btn" onclick="toggle(this)"><span><b>P5</b> &nbsp; OCaml Compiler and LISP (LITHP) Implementation — COL226, Prof. Sanjiva Prasad &nbsp;(May 2026)</span><span>▼</span></button>
+  <div class="entry-body">
+    <table class="info-table">
+      <tr><td>Course</td><td>COL226 — Programming Languages</td></tr>
+      <tr><td>Supervisor</td><td>Prof. Sanjiva Prasad</td></tr>
+      <tr><td>Language</td><td>OCaml (Ocamllex + Ocamlyacc)</td></tr>
+      <tr><td>Appears in</td><td>AIML CV, SWE CV</td></tr>
+    </table>
+
+    <div class="sec-label">CV Details</div>
+    <table class="cv-table">
+      <tr><td>–</td><td>Designed <b>lexer and parser</b> in <b>OCaml</b> using <b>Ocamllex and Ocamlyacc</b> to parse a custom language into <b>ASTs</b></td></tr>
+      <tr><td>–</td><td>Developed a robust <b>Typechecker</b> in order to infer the types for <b>polymorphic functions, lambda abstractions, and lists</b></td></tr>
+      <tr><td>–</td><td>Implemented a <b>Lambda Calculus to SKI Combinator compiler</b> evaluating terms via reduction without environments</td></tr>
+    </table>
+
+    <div class="sec-label">Story</div>
+    <table class="story-table">
+      <tr><td>1. Problem</td><td>COL226 (Programming Languages) is one of the most theory-intensive IITD CS courses. Project: implement a complete compiler pipeline for LITHP, a custom LISP-like language — from raw source text to evaluation — to understand real programming language implementation at every stage: lexing, parsing, type inference, compilation to a minimal evaluation model.</td></tr>
+      <tr><td>2. Approach</td><td><b>Stage 1:</b> Lexer (Ocamllex) and parser (Ocamlyacc) tokenise LITHP source and construct an AST.<br><b>Stage 2:</b> Typechecker implementing Hindley-Milner style type inference — infers types for polymorphic functions, lambda abstractions, and lists without explicit annotations.<br><b>Stage 3:</b> Lambda Calculus to SKI Combinator compiler — lambda expressions translated into SKI (Schönfinkel-Curry) combinators; evaluation performed via combinator reduction rules without variable environments (no closures), a clean alternative to the substitution model.</td></tr>
+      <tr><td>3. Challenges</td><td>Shift-reduce conflicts in the Ocamlyacc grammar required careful disambiguation rules. Type unification (Robinson's algorithm) had edge cases around polymorphic type variables and recursive types. Lambda → SKI translation required understanding formal combinatory logic reduction rules — terms can diverge (infinite reduction) if translation or reduction strategy is incorrect.</td></tr>
+      <tr><td>4. Results</td><td>Fully working pipeline: source code → tokens → AST → typed AST → SKI combinators → evaluated result. COL226's compiler project is widely regarded as one of the most rigorous undergraduate assignments in IITD CS. Provides deep grounding in compiler construction and type theory directly applicable in PL, compiler, and systems interviews.</td></tr>
+    </table>
+
+    <button class="knargon-btn" onclick="toggleKnargon(this)"><span>▸ Knargon — Tools &amp; Concepts Used</span><span>▼</span></button>
+    <div class="knargon-body">
+      <table class="knargon-table">
+        <tr>
+          <td>OCaml</td>
+          <td>A statically-typed functional programming language in the ML family. Features: algebraic data types (variants/records), pattern matching, first-class functions, garbage collection, and a powerful module system. Strong type inference — you rarely need annotations. Widely used in compilers, formal verification, and finance systems (Jane Street).
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/ocaml-programming-language-introduction/" target="_blank">GFG</a> <a href="https://cs3110.github.io/textbook/cover.html" target="_blank">CS3110 Textbook (Cornell)</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Lexer (Tokenisation)</td>
+          <td>The first phase of a compiler. A lexer (or scanner) reads the raw character stream of source code and groups characters into meaningful tokens: keywords (if, let), identifiers (foo), literals (42, "hello"), operators (+, =), punctuation. Ocamllex generates a lexer from a regex-based specification file (.mll).
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/introduction-to-lexical-analysis/" target="_blank">GFG</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Parser &amp; AST</td>
+          <td>The parser takes the token stream and checks that it conforms to the language's grammar (context-free grammar), producing an Abstract Syntax Tree (AST) — a tree data structure representing the grammatical structure of the program. Each node is a language construct (function call, if-expression, let-binding). Ocamlyacc uses LALR(1) parsing from a BNF grammar specification (.mly).
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/introduction-to-syntax-analysis-in-compiler-design/" target="_blank">GFG</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Hindley-Milner Type Inference</td>
+          <td>An algorithm for inferring the most general (polymorphic) type of an expression without explicit type annotations. Works by: (1) generating type constraints as you traverse the AST, (2) solving them via unification (Robinson's algorithm — finding a substitution that makes two types equal). The result is the principal type — the most general type the expression can have.
+            <div class="kn-links"><a href="https://en.wikipedia.org/wiki/Hindley%E2%80%93Milner_type_system" target="_blank">Wikipedia</a> <a href="https://www.geeksforgeeks.org/type-inference-in-haskell/" target="_blank">GFG (Haskell context)</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Lambda Calculus</td>
+          <td>A formal system for expressing computation using functions. Three constructs: variables (x), abstraction (λx.e — a function taking x and returning e), application (e₁ e₂ — applying e₁ to e₂). Reduction rules: β-reduction (substitute argument into body). Turing-complete. The theoretical foundation of all functional programming languages.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/lambda-calculus/" target="_blank">GFG</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>SKI Combinator Calculus</td>
+          <td>A minimal, variable-free model of computation. Three combinators: S (apply), K (constant), I (identity). Any lambda expression can be mechanically translated into SKI terms. Evaluation is by combinator reduction rules with no variable environments or closures needed — pure term rewriting. Used as a compilation target for lambda calculus.
+            <div class="kn-links"><a href="https://en.wikipedia.org/wiki/SKI_combinator_calculus" target="_blank">Wikipedia</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Shift-Reduce Conflicts</td>
+          <td>An ambiguity in an LALR parser where the parser can't decide whether to shift (read the next token) or reduce (apply a grammar rule) when it sees a particular token. Usually caused by ambiguous grammar rules (e.g., dangling else in if-then-else). Resolved by adding precedence/associativity rules or restructuring the grammar.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/shift-reduce-and-reduce-reduce-conflict-in-parsers/" target="_blank">GFG</a></div>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="entry" id="p6">
+  <button class="toggle-btn" onclick="toggle(this)"><span><b>P6</b> &nbsp; Task Management Board Full Stack App — COP290, Prof. S.R. Sarangi &nbsp;(Oct 2025)</span><span>▼</span></button>
+  <div class="entry-body">
+    <table class="info-table">
+      <tr><td>Course</td><td>COP290 — Design Practices · Prof. S.R. Sarangi</td></tr>
+      <tr><td>Stack</td><td>React.js · Prisma ORM · PostgreSQL · JWT cookie auth</td></tr>
+      <tr><td>Domain</td><td>Full Stack Web Development</td></tr>
+      <tr><td>Appears in</td><td>AIML CV, SWE CV</td></tr>
+    </table>
+
+    <div class="sec-label">CV Details</div>
+    <table class="cv-table">
+      <tr><td>–</td><td>Developed Task Board using <b>React.js</b>, with <b>Prisma ORM + PostgreSQL</b>, supporting <b>multi-project management</b></td></tr>
+      <tr><td>–</td><td><b>Role-Based Access Control (RBAC)</b> with enforcement via <b>JWT cookie authentication</b> middleware in RESTful APIs</td></tr>
+      <tr><td>–</td><td>Implemented <b>AuditLog</b>, <b>real-time notification system</b>, <b>user tagged comments</b> and <b>parent-child based task hierarchies</b></td></tr>
+    </table>
+
+    <div class="sec-label">Story</div>
+    <table class="story-table">
+      <tr><td>1. Problem</td><td>COP290 required a substantial full-stack project demonstrating production-quality software engineering — not just functionality, but security, sound architecture, and feature completeness. Chose a task management board (comparable to Jira/Linear) with multi-project support, role-based permissions, and full audit capabilities. Notes indicate a choice was made between a DB-level editor and a Notion-style vector editor — Task Board selected.</td></tr>
+      <tr><td>2. Approach</td><td>RESTful backend with JWT cookie-based authentication, enforcing RBAC at the middleware layer (Admin, Member, Viewer roles). Prisma ORM with PostgreSQL for type-safe DB access. Data model includes parent-child task relationships (recursive foreign keys), append-only AuditLog table, notification system, and @user-tagging in comments with notification triggers. Frontend in React.js.</td></tr>
+      <tr><td>3. Challenges</td><td>Parent-child hierarchies require careful DB schema design — recursive relationships can create cycles; naive deep-hierarchy queries are O(n) in depth. RBAC had many edge cases (e.g. permissions when a sub-task's parent project changes). JWT security (httpOnly, SameSite, expiry, refresh token rotation) had to be implemented correctly, not just made to work. AuditLog needed to be tamper-evident without becoming a performance bottleneck.</td></tr>
+      <tr><td>4. Results</td><td>Fully working multi-project task management application with auth, RBAC, audit trails, real-time notifications, and hierarchical tasks in one cohesive system. Demonstrates full-stack fundamentals: auth, relational DB design, REST API design, and React state management.</td></tr>
+    </table>
+
+    <button class="knargon-btn" onclick="toggleKnargon(this)"><span>▸ Knargon — Tools &amp; Concepts Used</span><span>▼</span></button>
+    <div class="knargon-body">
+      <table class="knargon-table">
+        <tr>
+          <td>PostgreSQL</td>
+          <td>An open-source relational database. Stores data in tables with typed columns; relations are expressed through foreign keys. Supports ACID transactions, complex JOINs, CTEs (recursive queries), JSON columns, and full-text search. Uses SQL as its query language. Industry standard for relational data in web applications.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/what-is-postgresql-introduction/" target="_blank">GFG</a> <a href="https://www.postgresql.org/docs/" target="_blank">Official Docs</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Prisma ORM</td>
+          <td>A TypeScript-first ORM (Object-Relational Mapper) for Node.js. You define your data model in a schema file (.prisma); Prisma generates a type-safe client for all queries. Eliminates raw SQL for common operations; auto-generates TypeScript types from the schema. Also handles migrations (schema changes) via prisma migrate.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/introduction-to-prisma-orm/" target="_blank">GFG</a> <a href="https://www.prisma.io/docs" target="_blank">Official Docs</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>JWT (JSON Web Token)</td>
+          <td>A compact, self-contained token for transmitting claims (user ID, roles, expiry) between parties. Structure: header.payload.signature (Base64-encoded, dot-separated). The server signs the token with a secret; recipients verify the signature without querying a database. Cookie-based JWTs use httpOnly cookies to prevent JavaScript XSS access.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/json-web-token-jwt/" target="_blank">GFG</a> <a href="https://jwt.io/introduction" target="_blank">jwt.io</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>RBAC (Role-Based Access Control)</td>
+          <td>An access control model where permissions are assigned to roles (not individual users), and users are assigned to roles. Example: Admin can delete tasks; Member can create/edit tasks; Viewer can only read. Enforced in middleware — the server checks the user's role (from JWT) before processing any request.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/role-based-access-control/" target="_blank">GFG</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>REST API</td>
+          <td>An architectural style for web APIs using HTTP methods (GET, POST, PUT, DELETE) on resource URLs (e.g., GET /tasks/42). Stateless — each request is self-contained. Resources are identified by URLs; representations are typically JSON. RESTful APIs are the dominant paradigm for web service communication.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/rest-api-introduction/" target="_blank">GFG</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Recursive DB Schema (Adjacency List)</td>
+          <td>A way to store hierarchical data (trees) in a relational table. Each row has a parent_id foreign key pointing to another row in the same table. Simple to implement; supports arbitrary depth. Drawback: querying deep hierarchies requires recursive CTEs (WITH RECURSIVE in SQL) or multiple round-trips. Alternative patterns: nested sets, closure table.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/adjacency-list-representation-of-a-graph/" target="_blank">GFG (Adjacency List)</a> <a href="https://www.postgresql.org/docs/current/queries-with.html" target="_blank">PostgreSQL CTEs</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>AuditLog Pattern</td>
+          <td>An append-only log table that records every significant state change in the system (who did what, to which record, at what time, what changed). Rows are never updated or deleted — only inserted. Provides a tamper-evident history, useful for debugging, compliance, and accountability. Typically implemented via database triggers or application-layer middleware.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/what-is-database-auditing/" target="_blank">GFG</a></div>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="entry" id="p7">
+  <button class="toggle-btn" onclick="toggle(this)"><span><b>P7</b> &nbsp; Facebook Social Network Simulator — Prof. Rohit Vaish, CSE IITD &nbsp;(Sep 2025)</span><span>▼</span></button>
+  <div class="entry-body">
+    <table class="info-table">
+      <tr><td>Supervisor</td><td>Prof. Rohit Vaish, CSE, IIT Delhi</td></tr>
+      <tr><td>Domain</td><td>Algorithms · Data Structures · Graph Theory</td></tr>
+      <tr><td>Key DS</td><td>Custom AVL Trees · BFS · Graph traversal</td></tr>
+      <tr><td>Appears in</td><td>SWE CV</td></tr>
+    </table>
+
+    <div class="sec-label">CV Details</div>
+    <table class="cv-table">
+      <tr><td>–</td><td>Built <b>graph-based network</b> with <b>custom AVL trees</b> for post management and <b>BFS</b> for efficient network-wide search</td></tr>
+      <tr><td>–</td><td>Designed a <b>rank-based mutual-friend recommendation engine</b> with <b>graph traversal</b> for most relevant friend suggestion</td></tr>
+    </table>
+
+    <div class="sec-label">Story</div>
+    <table class="story-table">
+      <tr><td>1. Problem</td><td>Data structures course project: implement a social network simulator from scratch applying graph algorithms and self-balancing trees in a realistic domain, with no standard library containers (custom implementations only). Notes label this "Just DSA" — it is a pure algorithms showcase, not a systems project.</td></tr>
+      <tr><td>2. Approach</td><td>Social network as a graph — users are nodes, friendships are edges. Each user's posts managed with a custom AVL Tree (self-balancing BST) keyed by post timestamp/ID, enabling O(log n) insert, delete, and lookup. Network-wide search via BFS. Friend recommendation engine traverses the graph to find mutual friends, ranks candidates by a computed score (mutual friend count etc.), returns most relevant suggestions.</td></tr>
+      <tr><td>3. Challenges</td><td>Implementing AVL tree rotations (single and double, left and right) and rebalance logic on both insertions and deletions is error-prone without a reference implementation to check against. BFS requires careful visited-set management. The recommendation ranking function required balancing simplicity against suggestion quality.</td></tr>
+      <tr><td>4. Results</td><td>Working simulator with graph-based user relations, O(log n) post management, BFS-based search, and a scored friend recommendation engine — all from scratch. Demonstrates solid command of core DSA applicable directly to algorithm-heavy interviews.</td></tr>
+    </table>
+
+    <button class="knargon-btn" onclick="toggleKnargon(this)"><span>▸ Knargon — Tools &amp; Concepts Used</span><span>▼</span></button>
+    <div class="knargon-body">
+      <table class="knargon-table">
+        <tr>
+          <td>Graph (Data Structure)</td>
+          <td>A collection of nodes (vertices) and edges connecting pairs of nodes. Directed graphs have edges with direction (A→B); undirected graphs have bidirectional edges (friendships). Represented as adjacency lists (for sparse graphs) or adjacency matrices (for dense graphs). Adjacency lists use O(V+E) space vs. O(V²) for matrices.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/graph-data-structure-and-algorithms/" target="_blank">GFG</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>AVL Tree</td>
+          <td>A self-balancing binary search tree. After every insert or delete, it checks the balance factor (|height(left) − height(right)| ≤ 1) for every ancestor. If violated, it performs rotations (single or double, left or right) to restore balance. Guarantees O(log n) worst-case for search, insert, and delete — unlike a plain BST which can degrade to O(n) for sorted input.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/avl-tree-set-1-insertion/" target="_blank">GFG</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>BFS (Breadth-First Search)</td>
+          <td>A graph traversal algorithm that visits all nodes at depth d before visiting any node at depth d+1. Uses a queue (FIFO). Finds shortest paths in unweighted graphs. In a social network context, BFS from a user node visits all direct friends first, then friends-of-friends, etc. — naturally suited for finding mutual friends within k hops.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/breadth-first-search-or-bfs-for-a-graph/" target="_blank">GFG</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>BST (Binary Search Tree)</td>
+          <td>A binary tree where for every node, all values in the left subtree are smaller and all values in the right subtree are larger. Supports O(h) search, insert, delete where h is the tree height. Without balancing, h can be O(n) (degenerate to a linked list). AVL trees and Red-Black trees maintain h = O(log n) through balancing.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/binary-search-tree-data-structure/" target="_blank">GFG</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Recommendation Engine (Graph-based)</td>
+          <td>A system that suggests items (people, products) by analysing relational structure. Mutual-friend recommendation: for a target user U, find all users reachable in 2 hops (friends-of-friends not already friends with U). Rank by number of mutual friends. More sophisticated approaches use Jaccard similarity, Adamic-Adar, or graph embeddings.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/friend-recommendation-system-social-media/" target="_blank">GFG</a></div>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="entry" id="p8">
+  <button class="toggle-btn" onclick="toggle(this)"><span><b>P8</b> &nbsp; Out-of-Order RISC-V Processor Simulator — COL216, Prof. Riju Rekha &nbsp;(Apr 2026)</span><span>▼</span></button>
+  <div class="entry-body">
+    <table class="info-table">
+      <tr><td>Course</td><td>COL216 — Computer Architecture · Prof. Riju Rekha</td></tr>
+      <tr><td>Language</td><td>C++</td></tr>
+      <tr><td>Algorithm</td><td>Tomasulo's Out-of-Order Execution</td></tr>
+      <tr><td>Components</td><td>Reorder Buffer (ROB) · Register Alias Table (RAT) · Reservation Stations · 2-bit saturating Branch Predictor · Load-Store Queue</td></tr>
+      <tr><td>Appears in</td><td>SWE CV</td></tr>
+    </table>
+
+    <div class="sec-label">CV Details</div>
+    <table class="cv-table">
+      <tr><td>–</td><td>Engineered a <b>RISC-V processor simulator</b> in <b>C++</b> implementing <b>Tomasulo's algorithm</b> with <b>precise exception handling</b></td></tr>
+      <tr><td>–</td><td>Architected a <b>4-stage pipeline</b> consisting of a <b>Reorder Buffer (ROB), Register Alias Table (RAT), and Reservation Stations</b></td></tr>
+      <tr><td>–</td><td>Optimized throughput by integrating a <b>2-bit saturating Branch Predictor &amp; Load-Store Queue</b> for efficient execution</td></tr>
+    </table>
+
+    <div class="sec-label">Story</div>
+    <table class="story-table">
+      <tr><td>1. Problem</td><td>COL216 required simulating an out-of-order (OoO) RISC-V processor in C++. OoO execution is how modern high-performance processors extract instruction-level parallelism. Simulating it correctly — including precise exception handling and branch misprediction recovery — requires deep understanding of processor microarchitecture.</td></tr>
+      <tr><td>2. Approach</td><td>Implemented Tomasulo's algorithm with its full hardware structures: <b>Reservation Stations</b> (hold instructions waiting for operands), <b>RAT</b> (register renaming to eliminate false dependencies), <b>ROB</b> (maintains program order for in-order commit and precise exceptions). Added a <b>2-bit saturating Branch Predictor</b> for speculative execution and a <b>Load-Store Queue</b> for correct memory ordering in OoO. 4-stage pipeline. Implemented in C++.</td></tr>
+      <tr><td>3. Challenges</td><td>WAW, WAR, and RAW hazards require register renaming rather than stalling — the RAT had to be implemented correctly. Precise exception handling in OoO requires the ROB to commit strictly in program order even though execution is out of order. Branch misprediction recovery requires squashing all speculatively-issued instructions — a cascade of state rollback. Debugging OoO is hard because the symptom (wrong output) is often far removed in time from the cause (an unhandled hazard).</td></tr>
+      <tr><td>4. Results</td><td>Correct, functional OoO RISC-V processor simulator with Tomasulo's algorithm, 4-stage pipeline, precise exception handling, branch prediction, and load-store queue. One of the most technically rigorous course projects in the IITD CS curriculum. Demonstrates computer architecture depth directly applicable to systems engineering and hardware-adjacent roles.</td></tr>
+    </table>
+
+    <button class="knargon-btn" onclick="toggleKnargon(this)"><span>▸ Knargon — Tools &amp; Concepts Used</span><span>▼</span></button>
+    <div class="knargon-body">
+      <table class="knargon-table">
+        <tr>
+          <td>RISC-V ISA</td>
+          <td>An open-standard Instruction Set Architecture (ISA) based on RISC principles (Reduced Instruction Set Computing): fixed-width 32-bit instructions, load-store architecture (only load/store access memory; all arithmetic is register-to-register), large register file (32 registers). Open and royalty-free, increasingly used in academia and industry (RISC-V cores in SiFive, Western Digital etc.).
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/risc-v-instruction-set-architecture/" target="_blank">GFG</a> <a href="https://riscv.org/technical/specifications/" target="_blank">Official Spec</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Out-of-Order (OoO) Execution</td>
+          <td>A CPU execution strategy where instructions are executed as soon as their operands are ready — not in the order they appear in the program. This hides latency: while a slow instruction (e.g., cache miss) is stalling, later independent instructions can execute. Requires hardware structures (ROB, RAT, RS) to maintain the illusion of in-order execution to the programmer.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/out-of-order-execution/" target="_blank">GFG</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Tomasulo's Algorithm</td>
+          <td>The classic algorithm for dynamic scheduling (OoO execution). Key ideas: (1) register renaming via a Register Alias Table (RAT) to eliminate WAR/WAW false dependencies, (2) Reservation Stations that hold instructions and track operand readiness, (3) Common Data Bus (CDB) to broadcast results to waiting RS entries simultaneously. Developed by Robert Tomasulo at IBM in 1967 for the IBM 360/91.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/tomasulos-algorithm/" target="_blank">GFG</a> <a href="https://en.wikipedia.org/wiki/Tomasulo%27s_algorithm" target="_blank">Wikipedia</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Reorder Buffer (ROB)</td>
+          <td>A circular buffer that holds all in-flight instructions in program order. When an instruction finishes execution, it marks itself "done" in the ROB but does not commit yet. Instructions commit (update architectural state) strictly in program order from the ROB head. This enables precise exceptions (state is correct up to the faulting instruction) and squashing of speculatively-executed instructions on misprediction.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/reorder-buffer-in-computer-organization/" target="_blank">GFG</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Register Alias Table (RAT)</td>
+          <td>Maps architectural registers (the 32 RISC-V registers visible to the programmer) to physical registers or ROB entries. When a new instruction writes to r5, it gets a new physical register tag; the RAT maps r5 → new tag. Later instructions that read r5 look up the RAT and wait for that specific tag — this eliminates WAR (write-after-read) and WAW (write-after-write) false data hazards through register renaming.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/register-renaming-in-computer-architecture/" target="_blank">GFG</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Reservation Stations</td>
+          <td>Buffers that hold dispatched instructions waiting for their source operands to become ready. Each entry stores the operation, any already-available operands, and tags for operands still being computed. When a result is broadcast on the CDB, all RS entries watching that tag receive the value immediately. When all operands are ready, the instruction is issued to an execution unit.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/reservation-station-in-computer-architecture/" target="_blank">GFG</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>2-Bit Saturating Branch Predictor</td>
+          <td>A simple branch predictor using a 2-bit state machine per branch: Strongly Taken → Weakly Taken → Weakly Not-Taken → Strongly Not-Taken. Two mispredictions needed to flip prediction direction (more stable than 1-bit). Indexed by branch PC (program counter). "Saturating" means it stays at the extreme state on repeated same outcomes.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/branch-prediction-in-computer-organization/" target="_blank">GFG</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Pipeline Hazards (RAW, WAR, WAW)</td>
+          <td>Situations where instruction ordering dependencies create correctness problems in a pipeline. RAW (Read-After-Write): instruction B reads a value before instruction A has written it. WAR (Write-After-Read): B writes a register before A reads it (only a problem in OoO). WAW (Write-After-Write): both A and B write the same register (only a problem in OoO). RAW is the only true data hazard; WAR and WAW are false hazards eliminated by register renaming.
+            <div class="kn-links"><a href="https://www.geeksforgeeks.org/data-hazard-in-computer-organization/" target="_blank">GFG</a></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Load-Store Queue (LSQ)</td>
+          <td>A buffer that tracks in-flight load and store instructions in program order. Necessary in OoO execution because memory operations must appear to execute in order even if they don't. Stores check if any earlier load reads the same address (store-to-load forwarding); loads check if any earlier store writes the same address. Prevents memory ordering violations.
+            <div class="kn-links"><a href="https://en.wikipedia.org/wiki/Load%E2%80%93store_unit" target="_blank">Wikipedia</a></div>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<hr style="margin-top:40px">
+<p style="font-size:12px;color:grey;margin-top:10px"><b>Notes for next pass:</b> (1) Fill in P1 challenges and I1 3.5× baseline specifics manually. (2) Add story-bank tags per entry for behavioural question matching. (3) Write a 90-second verbal version of each — practise out loud. (4) Prep "Why did you work on this?" one-liner per entry.</p>
+
+<script>
+  function toggle(btn) {
+    const body = btn.nextElementSibling;
+    const arrow = btn.querySelector('span:last-child');
+    const isOpen = body.classList.toggle('open');
+    arrow.textContent = isOpen ? '▲' : '▼';
+  }
+  function toggleKnargon(btn) {
+    const body = btn.nextElementSibling;
+    const arrow = btn.querySelector('span:last-child');
+    const isOpen = body.classList.toggle('open');
+    arrow.textContent = isOpen ? '▲' : '▼';
+  }
+  function setTheme(dark) {
+    const cb = document.getElementById('theme-checkbox');
+    const lbl = document.getElementById('theme-label-text');
+    if (dark) {
+      document.body.classList.add('dark');
+      lbl.textContent = 'Light';
+      cb.checked = true;
+    } else {
+      document.body.classList.remove('dark');
+      lbl.textContent = 'Dark';
+      cb.checked = false;
+    }
+    localStorage.setItem('theme', dark ? 'dark' : 'light');
+  }
+  function toggleTheme() {
+    setTheme(document.getElementById('theme-checkbox').checked);
+  }
+  // restore saved preference on load
+  setTheme(localStorage.getItem('theme') === 'dark');
+</script>
+</body>
+</html>
