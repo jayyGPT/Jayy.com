@@ -56,9 +56,10 @@ function updateToggleLabel(btn, theme) {
 /* ---------- Random Demo ---------- */
 function goRandom() {
   const demos = [
+    'https://jayy02-chordcreator-v2-backend.hf.space/',
     'https://chord-creator.vercel.app',
     'https://beat-map-seven.vercel.app'
   ];
   const url = demos[Math.floor(Math.random() * demos.length)];
-  window.open(url, '_blank');
+  window.open(url, '_blank', 'noopener');
 }

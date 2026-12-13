@@ -143,6 +143,22 @@
 
         <div class="list-item">
           <div class="list-header" onclick="toggleAccordion(this)">
+            <div class="list-title"><span class="list-icon">[+]</span> ChordCreator v2 — Beat Agent</div>
+            <div class="list-meta"><span class="tag yellow">Creative</span></div>
+          </div>
+          <div class="list-body">
+            <div class="list-content">
+              <p>Upload audio or pick a built-in demo to see its tempo, beats and downbeats. Edit by beats and bars, sync two tracks for a DJ transition, or turn a short clip into a playable Web Audio page.</p>
+              <div class="tech">Stack: Python, FastAPI, PyTorch, Web Audio, Hugging Face Spaces</div>
+              <a href="https://jayy02-chordcreator-v2-backend.hf.space/" target="_blank" rel="noopener">Live Demo ↗</a>
+              <a href="https://huggingface.co/spaces/jayy02/ChordCreator_v2_backend/tree/main" target="_blank" rel="noopener">Space Source ↗</a>
+              <a href="https://www.loom.com/share/5f720008c8ff48869cd45b2d4783f600" target="_blank" rel="noopener">Walkthrough ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="list-item">
+          <div class="list-header" onclick="toggleAccordion(this)">
             <div class="list-title"><span class="list-icon">[+]</span> ChordCreator Live</div>
             <div class="list-meta"><span class="tag yellow">Creative</span></div>
           </div>
@@ -150,7 +166,8 @@
             <div class="list-content">
               <p>Trained a blank 124M parameter GPT-2 transformer from scratch on the MAESTRO dataset (100+ GB) across 2× NVIDIA L40S GPUs. Built a parallelised tokenisation pipeline on 256 CPU threads, producing 25,000+ training sequences. Reduced model footprint by 30% via a custom MIDI tokeniser, eliminating 40M parameters. Retrained on a personal music sample for significantly improved MIDI coherence.</p>
               <div class="tech">Stack: PyTorch, HuggingFace Accelerate, REMI Tokeniser, CUDA, Tone.js, React.js</div>
-              <a href="https://chord-creator.vercel.app" target="_blank">Live Demo ↗</a>
+              <a href="https://chord-creator.vercel.app" target="_blank" rel="noopener">Live Demo ↗</a>
+              <a href="https://github.com/jayyGPT/ChordCreator" target="_blank" rel="noopener">Source ↗</a>
             </div>
           </div>
         </div>
@@ -162,9 +179,10 @@
           </div>
           <div class="list-body">
             <div class="list-content">
-              <p>Audio timeline analyser and drum transient classifier. Built a custom CNN using a 1s sliding window & 0.1s stride, classifying drums from Librosa-generated mel-spectrograms. FastAPI backend on HuggingFace via Docker reaching sub-200ms inference. DAW-style portal with a 0.3s debounce threshold, reducing UI rendering overhead by 40%.</p>
+              <p>Upload a WAV or MP3 to see detected kicks, snares, hi-hats and toms on a timeline. A custom CNN classifies mel-spectrograms in one-second windows with a 100 ms stride.</p>
               <div class="tech">Stack: PyTorch, Librosa, FastAPI, Docker, React.js</div>
-              <a href="https://beat-map-seven.vercel.app" target="_blank">Live Demo ↗</a>
+              <a href="https://beat-map-seven.vercel.app" target="_blank" rel="noopener">Live Demo ↗</a>
+              <a href="https://github.com/jayyGPT/BeatMap" target="_blank" rel="noopener">Source ↗</a>
             </div>
           </div>
         </div>
